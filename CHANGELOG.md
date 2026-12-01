@@ -1,4 +1,10 @@
-## [Unreleased]
+## [2.1.5](https://github.com/Schero94/strapi-auto-uuid/compare/v2.1.4...v2.1.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** raise runtime dependency floors and ship the 2026-12-01 security fixes ([#34](https://github.com/Schero94/strapi-auto-uuid/issues/34)) ([723ccb1](https://github.com/Schero94/strapi-auto-uuid/commit/723ccb1ab94cbe6a15cd272bca9c0acd7ff66add))
+
 
 Release type: patch (`fix(deps)`).
 
