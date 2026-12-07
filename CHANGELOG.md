@@ -1,4 +1,10 @@
-## [Unreleased]
+## [2.1.6](https://github.com/Schero94/strapi-auto-uuid/compare/v2.1.5...v2.1.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** patch dompurify, tar and minimatch advisories (2026-12-07) ([#35](https://github.com/Schero94/strapi-auto-uuid/issues/35)) ([ffa1b25](https://github.com/Schero94/strapi-auto-uuid/commit/ffa1b2594c5ceea7a38e98e16ed7fba3d2135b09))
+
 
 ### Security (development dependencies only, no change to the published package)
 
