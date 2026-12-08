@@ -51,7 +51,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run --project unit",
+    "test": "vitest run --project unit && node --test \"tests/*.test.mjs\"",
     "test:admin": "vitest run --project admin",
     "test:concurrency": "node --import ./scripts/esm-source-hooks.mjs scripts/concurrency-check.mjs"
   },
