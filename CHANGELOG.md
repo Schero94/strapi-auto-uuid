@@ -17,7 +17,7 @@ Nothing is required.
 
 ### Removed
 
-* Three development-only overrides whose reason is gone with Strapi 5.66.0: `"zod@4.4.3"` (Strapi pins zod 4.6.7), `"@strapi/data-transfer": { "ws" }` (it pins ws 8.23.0) and `"@strapi/content-manager": { "dompurify" }` (it pins dompurify 3.5.0). The `tar`, `glob`, `rimraf` and `minimatch` overrides stay, because Strapi 5.66.0 still pins the affected versions. `npm audit` reports the same findings before and after (0 in production dependencies).
+* Four development-only overrides whose reason is gone: `"zod@4.4.3"` (Strapi 5.66.0 pins zod 4.6.7), `"@strapi/data-transfer": { "ws" }` (it pins ws 8.23.0), `"@strapi/content-manager": { "dompurify" }` (it pins dompurify 3.5.0) and `"@microsoft/api-extractor": { "minimatch" }` (api-extractor 7.61.0 depends on minimatch ~11.0.9 and resolves 11.0.12). The `tar`, `glob`, `rimraf` and the other `minimatch` overrides stay, because Strapi 5.66.0, nodemon and `@vue/language-core` still pin the affected versions. `npm audit` reports the same findings before and after (0 in production dependencies).
 
 ## [2.1.6](https://github.com/Schero94/strapi-auto-uuid/compare/v2.1.5...v2.1.6) (2026-12-07)
 
