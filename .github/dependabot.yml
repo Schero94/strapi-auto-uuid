@@ -44,7 +44,7 @@ updates:
       # The Content-Type Builder merges the custom-field validator into its own yup 0.32.9
       # schema; the plugin must use exactly that version.
       - dependency-name: 'yup'
-      # Keep the Design System on the version the Strapi admin ships (2.2.x).
+      # Keep the Design System on the minor the Strapi admin ships (2.5.x in Strapi 5.66).
       - dependency-name: '@strapi/design-system'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@strapi/icons'

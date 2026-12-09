@@ -55,16 +55,53 @@ test('workflows install from the lockfile without --legacy-peer-deps', () => {
   }
 });
 
+/**
+ * Resolves `dep` from the lockfile entry at `from` the way Node does: the
+ * nearest `node_modules/<dep>` in the entry's own folder or a parent folder.
+ *
+ * @param {Record<string, { version: string }>} packages `packages` of package-lock.json.
+ * @param {string} from Lockfile key of the requiring package, for example `node_modules/a/node_modules/b`.
+ * @param {string} dep Package name to resolve.
+ * @returns {{ key: string, version: string } | null} The resolved entry, or null.
+ */
+const resolveInLock = (packages, from, dep) => {
+  let dir = from;
+  for (;;) {
+    const key = dir ? `${dir}/node_modules/${dep}` : `node_modules/${dep}`;
+    if (packages[key]) return { key, version: packages[key].version };
+    if (!dir) return null;
+    const parent = dir.replace(/\/?node_modules\/(?:@[^/]+\/)?[^/]+$/, '');
+    if (parent === dir) return null;
+    dir = parent;
+  }
+};
+
 test('the lockfile keeps Strapi on date-fns 2 and gives date-fns 4 to @base-ui/react', () => {
   // @strapi/* pin date-fns 2.30.0; @base-ui/react (via @strapi/design-system)
   // has an optional peer date-fns ^4. A lockfile written with
-  // --legacy-peer-deps hoists 2.30.0 to the root and plain `npm ci` fails with
-  // "lock file's date-fns@2.30.0 does not satisfy date-fns@4.4.0".
-  const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
-  const root4 = lock.packages['node_modules/date-fns'];
-  assert.ok(root4, 'date-fns at the lockfile root');
-  assert.match(root4.version, /^4\./);
-  const nested = lock.packages['node_modules/@strapi/utils/node_modules/date-fns'];
-  assert.ok(nested, '@strapi/utils keeps its own date-fns');
-  assert.equal(nested.version, '2.30.0');
+  // --legacy-peer-deps leaves @base-ui/react next to the 2.30.0 copy and
+  // plain `npm ci` fails with "lock file's date-fns@2.30.0 does not satisfy
+  // date-fns@4.4.0". npm may hoist either copy to the root, so this checks
+  // what each package resolves, not where the copies sit.
+  const { packages } = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+  const baseUi = Object.keys(packages).filter((key) => key.endsWith('node_modules/@base-ui/react'));
+  assert.ok(baseUi.length > 0, '@base-ui/react is in the lockfile');
+  for (const key of baseUi) {
+    const resolved = resolveInLock(packages, key, 'date-fns');
+    assert.ok(resolved, `${key} resolves date-fns`);
+    assert.match(resolved.version, /^4\./, `${key} resolves ${resolved.key}`);
+  }
+  const strapi = Object.entries(packages).filter(
+    ([key, entry]) => /node_modules\/@strapi\/[^/]+$/.test(key) && entry.dependencies?.['date-fns']
+  );
+  assert.ok(strapi.length > 0, 'some @strapi/* package depends on date-fns');
+  for (const [key, entry] of strapi) {
+    const resolved = resolveInLock(packages, key, 'date-fns');
+    assert.ok(resolved, `${key} resolves date-fns`);
+    assert.equal(
+      resolved.version,
+      entry.dependencies['date-fns'],
+      `${key} resolves ${resolved.key}`
+    );
+  }
 });

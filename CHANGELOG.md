@@ -1,3 +1,24 @@
+## [Unreleased]
+
+### Summary
+
+Checked on Strapi 5.66.0 with Design System 2.5.0: the UUID management page, its dialogs and the UUID field in the Content Manager work as before. The published package does not change.
+
+### Action
+
+Nothing is required.
+
+### Changed
+
+* Development and CI build and test against Strapi 5.66.0 (`@strapi/strapi`, `@strapi/database`) and `@strapi/design-system` / `@strapi/icons` 2.5.0, the versions the Strapi 5.66 admin ships. Dependabot keeps the Design System on 2.5.x. The peer ranges do not change (`@strapi/strapi` ^5.24.0, Design System ^2.0.0).
+* Development tooling: eslint-config-prettier 10.2.0, globals 17.15.0, prettier 3.10.2 and styled-components 6.7.0; the lockfile is refreshed within the existing ranges.
+* README and docs name Strapi 5.66.0 as the acceptance host.
+* `tests/ci-contract.test.js` checks which `date-fns` copy `@base-ui/react` and the `@strapi/*` packages resolve, instead of one fixed lockfile layout: npm now hoists `date-fns` 2.30.0 to the root and nests 4.4.0 with `@base-ui/react` under `@strapi/design-system`.
+
+### Removed
+
+* Three development-only overrides whose reason is gone with Strapi 5.66.0: `"zod@4.4.3"` (Strapi pins zod 4.6.7), `"@strapi/data-transfer": { "ws" }` (it pins ws 8.23.0) and `"@strapi/content-manager": { "dompurify" }` (it pins dompurify 3.5.0). The `tar`, `glob`, `rimraf` and `minimatch` overrides stay, because Strapi 5.66.0 still pins the affected versions. `npm audit` reports the same findings before and after (0 in production dependencies).
+
 ## [2.1.6](https://github.com/Schero94/strapi-auto-uuid/compare/v2.1.5...v2.1.6) (2026-12-07)
 
 
