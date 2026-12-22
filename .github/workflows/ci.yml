@@ -40,6 +40,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --ignore-scripts
       - name: Lint
@@ -86,6 +88,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --ignore-scripts
       # React 19 is outside the peer range on purpose: plain npm refuses it and
@@ -118,6 +122,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --ignore-scripts
       - name: Install the Strapi peer floor
@@ -163,6 +169,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --ignore-scripts
       - name: Tests including PostgreSQL
