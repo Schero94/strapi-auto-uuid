@@ -76,20 +76,30 @@ const resolveInLock = (packages, from, dep) => {
   }
 };
 
-test('the lockfile keeps Strapi on date-fns 2 and gives date-fns 4 to @base-ui/react', () => {
+test('the lockfile keeps Strapi on date-fns 2 and gives an installed date-fns 4 to @base-ui/react', () => {
   // @strapi/* pin date-fns 2.30.0; @base-ui/react (via @strapi/design-system)
-  // has an optional peer date-fns ^4. A lockfile written with
-  // --legacy-peer-deps leaves @base-ui/react next to the 2.30.0 copy and
-  // plain `npm ci` fails with "lock file's date-fns@2.30.0 does not satisfy
-  // date-fns@4.4.0". npm may hoist either copy to the root, so this checks
-  // what each package resolves, not where the copies sit.
+  // has an optional peer date-fns ^4. npm 10 installed that optional peer, and
+  // a lockfile written with --legacy-peer-deps could leave @base-ui/react next
+  // to the 2.30.0 copy, so plain `npm ci` failed with "lock file's
+  // date-fns@2.30.0 does not satisfy date-fns@4.4.0". npm 11, which CI uses,
+  // leaves optional peers out, so @base-ui/react may have no nested copy; it
+  // then sees the 2.30.0 root copy only because its own `date-fns` import sits
+  // in the unused temporal adapter. The guard: when the lockfile carries a
+  // date-fns 4 copy for @base-ui/react, @base-ui/react must resolve it. npm may
+  // hoist either copy to the root, so this checks what each package resolves,
+  // not where the copies sit.
   const { packages } = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
   const baseUi = Object.keys(packages).filter((key) => key.endsWith('node_modules/@base-ui/react'));
   assert.ok(baseUi.length > 0, '@base-ui/react is in the lockfile');
-  for (const key of baseUi) {
-    const resolved = resolveInLock(packages, key, 'date-fns');
-    assert.ok(resolved, `${key} resolves date-fns`);
-    assert.match(resolved.version, /^4\./, `${key} resolves ${resolved.key}`);
+  const hasDateFns4 = Object.entries(packages).some(
+    ([key, entry]) => key.endsWith('node_modules/date-fns') && /^4\./.test(entry.version)
+  );
+  if (hasDateFns4) {
+    for (const key of baseUi) {
+      const resolved = resolveInLock(packages, key, 'date-fns');
+      assert.ok(resolved, `${key} resolves date-fns`);
+      assert.match(resolved.version, /^4\./, `${key} resolves ${resolved.key}`);
+    }
   }
   const strapi = Object.entries(packages).filter(
     ([key, entry]) => /node_modules\/@strapi\/[^/]+$/.test(key) && entry.dependencies?.['date-fns']
