@@ -2,18 +2,17 @@
 
 ### Summary
 
-The automated tests also pass on Strapi 5.67.0 with Design System 2.6.0. Checked in the browser on Strapi 5.66.0 with Design System 2.5.0: the UUID management page, its dialogs and the UUID field in the Content Manager work as before. The published package does not change.
+This release is tested on Strapi 5.68.0 with Design System 2.7.0. The plugin code is the same as in the previous release.
 
 ### Action
 
-Nothing is required.
+Nothing is required for the plugin. Strapi 5.68.0 itself contains security fixes, so updating Strapi is recommended.
 
 ### Changed
 
-* Development and CI run on Strapi 5.67.0 (`@strapi/strapi`, `@strapi/database`) and `@strapi/design-system`/`@strapi/icons` 2.6.0, the versions the Strapi 5.67 admin ships. Among the components, Design System 2.6 only changes the global focus outline, which now skips elements with `data-slot`; the plugin has none. Peer ranges are unchanged.
-* Development and CI build and test against Strapi 5.66.0 (`@strapi/strapi`, `@strapi/database`) and `@strapi/design-system` / `@strapi/icons` 2.5.0, the versions the Strapi 5.66 admin ships. Dependabot keeps the Design System on 2.5.x. The peer ranges do not change (`@strapi/strapi` ^5.24.0, Design System ^2.0.0).
-* Development tooling: eslint-config-prettier 10.2.0, globals 17.15.0, prettier 3.10.2 and styled-components 6.7.0; the lockfile is refreshed within the existing ranges.
-* README and docs name Strapi 5.67.0 as the acceptance host.
+* Development and CI run on Strapi 5.68.0 (`@strapi/strapi`, `@strapi/database`) and `@strapi/design-system`/`@strapi/icons` 2.7.0, the versions the Strapi 5.68 admin ships. Peer ranges are unchanged, so older supported Strapi versions keep working.
+* Releases are built with semantic-release 26 and its current plugins on Node.js 26. This concerns the release job only; the Node.js range of the plugin is unchanged.
+* Development tooling: eslint-config-prettier 10.2.0, globals 17.15.1, prettier 3.10.2 and styled-components 6.7.0; the lockfile is refreshed within the existing ranges.
 * `tests/ci-contract.test.js` checks which `date-fns` copy `@base-ui/react` and the `@strapi/*` packages resolve, instead of one fixed lockfile layout: npm now hoists `date-fns` 2.30.0 to the root and nests 4.4.0 with `@base-ui/react` under `@strapi/design-system`.
 
 ### Removed
