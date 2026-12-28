@@ -1,12 +1,16 @@
-## [Unreleased]
+## [2.1.7](https://github.com/Schero94/strapi-auto-uuid/compare/v2.1.6...v2.1.7) (2026-12-28)
 
-### Summary
+### What's in this release
 
 This release is tested on Strapi 5.68.0 with Design System 2.7.0. The plugin code is the same as in the previous release.
 
-### Action
+### Do I need to do anything?
 
 Nothing is required for the plugin. Strapi 5.68.0 itself contains security fixes, so updating Strapi is recommended.
+
+### Bug Fixes
+
+* **compat:** support Strapi 5.68 and update dependencies ([#50](https://github.com/Schero94/strapi-auto-uuid/issues/50)) ([15c57c5](https://github.com/Schero94/strapi-auto-uuid/commit/15c57c5a9948b1a9ee718fdc71f4d5192176eb65))
 
 ### Changed
 
